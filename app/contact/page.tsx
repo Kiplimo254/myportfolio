@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   const contactLinks = [
-    { label: "Email", href: "mailto:victor@example.com", display: "victor@example.com" },
-    { label: "GitHub", href: "https://github.com/victor-codes", display: "github.com/victor-codes" },
+    { label: "Email", href: "mailto:victor@example.com", display: "creativenetme@gmail.com" },
+    { label: "GitHub", href: "https://github.com/victor-codes", display: "github.com/Kiplimo254" },
     { label: "LinkedIn", href: "https://linkedin.com/in/victor-placeholder", display: "linkedin.com/in/victor-placeholder" }
   ];
 

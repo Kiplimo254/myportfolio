@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 export default function About() {
   const academicFacts = [
     { label: "Degree", value: "B.S. in Computer Science" },
-    { label: "Institution", value: "Technical University of Kenya" },
-    { label: "Focus", value: "Distributed Systems & Networks" },
-    { label: "Graduated", value: "2023" }
+    { label: "Institution", value: "Karatina University, Kenya" },
+    { label: "Focus", value: "Artificial Intelligence & Machine Learning" },
+    { label: "Graduated", value: "2024" }
   ];
 
   const currentInterests = [

@@ -7,13 +7,13 @@ export default function Footer() {
         <div className="footer-left font-mono">
           <span>Nairobi, KE</span>
         </div>
-        
+
         <div className="footer-links font-mono">
-          <Link href="mailto:victor@example.com" className="footer-link">
+          <Link href="mailto:creativenetme@gmail.com" className="footer-link">
             Email
           </Link>
           <span className="footer-separator">/</span>
-          <Link href="https://github.com/victor-codes" target="_blank" rel="noopener noreferrer" className="footer-link">
+          <Link href="https://github.com/Kiplimo254" target="_blank" rel="noopener noreferrer" className="footer-link">
             GitHub
           </Link>
           <span className="footer-separator">/</span>
