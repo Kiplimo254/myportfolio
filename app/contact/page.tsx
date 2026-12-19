@@ -57,13 +57,6 @@ export default function Contact() {
             @kiplimolabs
           </a>
         </div>
-
-        <div className="contact-row">
-          <span className="contact-label">LinkedIn</span>
-          <span className="contact-value" style={{ color: "var(--text-muted)" }}>
-            TODO: add LinkedIn URL
-          </span>
-        </div>
       </section>
     </div>
   );

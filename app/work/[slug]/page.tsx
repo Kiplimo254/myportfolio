@@ -80,39 +80,33 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="sidebar-value">{project.status}</p>
           </div>
 
-          <div>
-            <span className="sidebar-label">Links</span>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="section-link"
-                >
-                  Live site
-                </a>
-              ) : (
-                <span className="sidebar-value" style={{ color: "var(--text-muted)" }}>
-                  Live URL: TODO
-                </span>
-              )}
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="section-link"
-                >
-                  Repository
-                </a>
-              ) : (
-                <span className="sidebar-value" style={{ color: "var(--text-muted)" }}>
-                  Repository: TODO / Private
-                </span>
-              )}
+          {(project.liveUrl || project.repoUrl) && (
+            <div>
+              <span className="sidebar-label">Links</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="section-link"
+                  >
+                    Live site
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="section-link"
+                  >
+                    Repository
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </aside>
       </div>
     </article>

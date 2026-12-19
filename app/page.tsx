@@ -116,11 +116,7 @@ export default function Home() {
                         >
                           Live site
                         </a>
-                      ) : (
-                        <span className="project-detail-line">
-                          Live URL: TODO
-                        </span>
-                      )}
+                      ) : null}
                       {project.repoUrl ? (
                         <a
                           href={project.repoUrl}
@@ -303,21 +299,27 @@ export default function Home() {
           </Reveal>
 
           <div className="notes-list">
-            {latestNotes.map((note) => (
-              <Reveal key={note.slug}>
-                <article className="note-row">
-                  <Link href={`/notes/${note.slug}`} className="note-row-link">
-                    <div className="note-row-meta">
-                      <span>{note.tag}</span>
-                      <span>·</span>
-                      <time dateTime={note.date}>{formatDate(note.date)}</time>
-                    </div>
-                    <h3 className="note-row-title">{note.title}</h3>
-                    <p className="note-row-excerpt">{note.excerpt}</p>
-                  </Link>
-                </article>
-              </Reveal>
-            ))}
+            {latestNotes.length > 0 ? (
+              latestNotes.map((note) => (
+                <Reveal key={note.slug}>
+                  <article className="note-row">
+                    <Link href={`/notes/${note.slug}`} className="note-row-link">
+                      <div className="note-row-meta">
+                        <span>{note.tag}</span>
+                        <span>·</span>
+                        <time dateTime={note.date}>{formatDate(note.date)}</time>
+                      </div>
+                      <h3 className="note-row-title">{note.title}</h3>
+                      <p className="note-row-excerpt">{note.excerpt}</p>
+                    </Link>
+                  </article>
+                </Reveal>
+              ))
+            ) : (
+              <p className="prose" style={{ padding: "2rem 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+                Technical write-ups and project notes coming soon.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -440,12 +442,6 @@ export default function Home() {
                 >
                   @kiplimolabs
                 </a>
-              </div>
-              <div className="contact-row">
-                <span className="contact-label">LinkedIn</span>
-                <span className="contact-value" style={{ color: "var(--text-muted)" }}>
-                  TODO: add LinkedIn URL
-                </span>
               </div>
             </div>
           </Reveal>

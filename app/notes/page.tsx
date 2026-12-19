@@ -29,9 +29,13 @@ export default function NotesIndex() {
       </header>
 
       <section className="notes-list" aria-label="Journal posts">
-        {sortedNotes.map((note) => (
-          <NoteCard key={note.slug} note={note} />
-        ))}
+        {sortedNotes.length > 0 ? (
+          sortedNotes.map((note) => <NoteCard key={note.slug} note={note} />)
+        ) : (
+          <p className="prose" style={{ padding: "2rem 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+            No journal posts published yet.
+          </p>
+        )}
       </section>
     </div>
   );

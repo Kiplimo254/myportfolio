@@ -13,8 +13,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kiplimo Labs — Software Studio in Kenya",
-    template: "%s — Kiplimo Labs",
+    default: "Kiplimo Labs | Software Studio in Kenya",
+    template: "%s | Kiplimo Labs",
   },
   description:
     "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Kiplimo Labs — Software Studio in Kenya",
+    title: "Kiplimo Labs | Software Studio in Kenya",
     description:
       "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
     url: SITE_URL,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kiplimo Labs — Software Studio in Kenya",
+    title: "Kiplimo Labs | Software Studio in Kenya",
     description:
       "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
     creator: "@kiplimolabs",

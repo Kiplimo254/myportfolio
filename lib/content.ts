@@ -85,10 +85,10 @@ export const PROJECTS: Project[] = [
     approach:
       "Built a Django and Tailwind CSS storefront connected to a React point-of-sale system, backed by a single inventory and admin layer with M-Pesa (Daraja) checkout.",
     outcome:
-      "Unified online storefront and in-store POS operations under one inventory and admin workflow. TODO: confirm current live URL and status.",
+      "Unified online storefront and in-store POS operations under one inventory and admin workflow.",
     stack: ["Django", "Tailwind CSS", "React", "M-Pesa (Daraja)"],
     year: 2025,
-    status: "TODO: confirm status",
+    status: "Client work",
     featured: true,
   },
   {
@@ -106,10 +106,10 @@ export const PROJECTS: Project[] = [
     approach:
       "Engineered payment integrations, M-Pesa (Daraja) workflows, POS interfaces and trading platform components across Django, React and Laravel.",
     outcome:
-      "Delivered production payment and POS integrations. Specific client names and metrics are omitted. TODO: add public case studies or demos where permitted.",
+      "Delivered production payment and POS integrations across Django, React and Laravel.",
     stack: ["Django", "React", "Laravel", "M-Pesa"],
     year: 2025,
-    status: "Private / Client work",
+    status: "Client work",
     featured: true,
   },
 ];
@@ -167,11 +167,6 @@ export const SERVICES: ServiceItem[] = [
     description:
       "System documentation, architecture notes, user guides and project write-ups.",
   },
-  {
-    title: "IT support",
-    description:
-      "Systems and operational IT support. TODO: confirm whether to advertise this publicly.",
-  },
 ];
 
 export const DOCUMENTATION_EXAMPLES: DocExample[] = [
@@ -182,137 +177,16 @@ export const DOCUMENTATION_EXAMPLES: DocExample[] = [
     url: "https://github.com/Kiplimo254/SaaS-POS-System",
   },
   {
+    title: "Kiplimo254 profile README",
+    description:
+      "Studio overview, core stack and public repository index.",
+    url: "https://github.com/Kiplimo254/Kiplimo254",
+  },
+  {
     title: "Clinix architecture & requirements",
     description:
-      "Multi-tenant clinic system specification, role permissions and data-protection notes. TODO: add public repo link.",
-  },
-  {
-    title: "Technical field notes",
-    description:
-      "Diagnostics, database connection handling, caching boundaries and binary index notes in our journal.",
-    url: "/notes",
+      "Multi-tenant clinic system specification, role permissions and data-protection notes (private repository).",
   },
 ];
 
-export const NOTES: Note[] = [
-  {
-    slug: "debugging-postgres-connections",
-    title: "Debugging PostgreSQL Connection Leaks under High Concurrency",
-    date: "2026-04-12",
-    tag: "Databases",
-    excerpt: "How we tracked down a subtle connection pool starvation bug in our Node API under high load.",
-    body: `During a peak load event, our API gateway started throwing 504 Gateway Timeouts. Monitoring indicated that our database CPU was low, but API response times climbed exponentially. The culprit? Connection pool starvation.
-
-### The Symptom
-The Node app logs were filled with:
-\`\`\`
-Error: timeout exceeded when trying to acquire a connection from the pool
-\`\`\`
-
-We queried PostgreSQL active processes using:
-\`\`\`sql
-SELECT pid, state, query, query_start 
-FROM pg_stat_activity 
-WHERE state != 'idle';
-\`\`\`
-We saw dozens of active connections in the \`idle in transaction\` state.
-
-### The Cause
-After reviewing recent commits, we found a route handling database transactions where an error block returned early without releasing the connection or executing a rollback:
-\`\`\`ts
-const client = await pool.connect();
-try {
-  await client.query('BEGIN');
-  const result = await client.query('SELECT * FROM data WHERE id = $1', [id]);
-  if (!result.rows[0]) {
-    // BUG: Returned early without ROLLBACK or releasing the client!
-    return res.status(404).send('Not found'); 
-  }
-  await client.query('COMMIT');
-} catch (e) {
-  await client.query('ROLLBACK');
-} finally {
-  client.release();
-}
-\`\`\`
-
-### The Fix
-We refactored all database utility wrappers to enforce \`try...finally\` blocks that guarantee client release. We also added an eslint rule to forbid early returns inside block segments where transactions are active. Database connection pool monitoring was updated to alert when \`idle in transaction\` connections persist for more than 5 seconds.`
-  },
-  {
-    slug: "nextjs-app-router-caching",
-    title: "Mastering Next.js App Router Caching and Revalidation",
-    date: "2026-03-05",
-    tag: "Frontend",
-    excerpt: "A practical guide to Next.js data cache behavior and how to force update dynamically.",
-    body: `Next.js App Router aggressively caches data by default. While this provides excellent page speeds, it can introduce confusing behavior when managing dynamic data.
-
-There are four caching layers in Next.js App Router:
-1. **Request Memoization**: Caches fetch requests with the same URL and options within a React Component tree (lasts for the duration of the request).
-2. **Data Cache**: Persists data across user requests and deployments.
-3. **Full Route Cache**: Automatically caches the HTML and RSC payload of static routes at build time.
-4. **Router Cache**: Client-side cache that stores route segments in memory during the session.
-
-### Disabling Data Cache Dynamically
-To ensure a page or request fetches fresh data, we can use:
-\`\`\`ts
-// Opt out of caching for a specific fetch request
-fetch('https://api.example.com/data', { cache: 'no-store' })
-
-// Or use revalidation intervals
-fetch('https://api.example.com/data', { next: { revalidate: 3600 } })
-\`\`\`
-
-### On-Demand Revalidation
-If you are updating data via a Server Action, you should trigger on-demand revalidation:
-\`\`\`ts
-'use server'
-
-import { revalidatePath, revalidateTag } from 'next/cache'
-
-export async function updateProject() {
-  await db.update();
-  // Clear cache for the work page
-  revalidatePath('/work');
-}
-\`\`\`
-Understanding these boundaries makes developing with Next.js predictable and highly performant.`
-  },
-  {
-    slug: "rust-wasm-index-packing",
-    title: "Packing Search Indexes for WebAssembly",
-    date: "2025-11-20",
-    tag: "Rust",
-    excerpt: "Designing a memory-efficient binary format for high-speed client-side search.",
-    body: `When building our client-side search engine, standard JSON files were too large and slow to parse. Instead, we designed a custom binary format built for direct array access in WebAssembly memory.
-
-### Binary Layout
-The binary search index file structure:
-- **Header**: 8 bytes (magic number + version)
-- **Trie Offset Table**: 4 bytes per node pointing to character lookup sections
-- **Document List Table**: Compressed document references
-
-In Rust, we serialize the index using a flat byte buffer:
-\`\`\`rust
-struct IndexBuilder {
-    buffer: Vec<u8>,
-}
-
-impl IndexBuilder {
-    fn write_u32(&mut self, val: u32) {
-        self.buffer.extend_from_slice(&val.to_le_bytes());
-    }
-}
-\`\`\`
-
-### Reading in JS/Wasm
-In the browser, we fetch the binary file as an \`ArrayBuffer\` and share it with WebAssembly memory without parsing it into JavaScript objects:
-\`\`\`ts
-const response = await fetch('/search.index');
-const buffer = await response.arrayBuffer();
-// Pass buffer reference directly to Wasm memory
-wasmInstance.exports.load_index(buffer);
-\`\`\`
-This achieves sub-millisecond lookups and minimizes garbage collector pressure, keeping the page frame rate smooth.`
-  }
-];
+export const NOTES: Note[] = [];
