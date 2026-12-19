@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS, NOTES } from "@/lib/content";
+import { PROJECTS, NOTES, SITE_URL } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://kiplimolabs.com";
+  const baseUrl = SITE_URL;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },

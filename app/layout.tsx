@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/content";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -10,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kiplimolabs.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Kiplimo Labs — Software Studio in Kenya",
     template: "%s — Kiplimo Labs",
@@ -18,16 +19,16 @@ export const metadata: Metadata = {
   description:
     "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
   alternates: {
-    canonical: "https://kiplimolabs.com",
+    canonical: SITE_URL,
     types: {
-      "application/rss+xml": "https://kiplimolabs.com/rss.xml",
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
     },
   },
   openGraph: {
     title: "Kiplimo Labs — Software Studio in Kenya",
     description:
       "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
-    url: "https://kiplimolabs.com",
+    url: SITE_URL,
     siteName: "Kiplimo Labs",
     locale: "en_KE",
     type: "website",
@@ -54,8 +55,8 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Kiplimo Labs",
-  url: "https://kiplimolabs.com",
-  logo: "https://kiplimolabs.com/assets/brand/brandlogo.jpeg",
+  url: SITE_URL,
+  logo: `${SITE_URL}/assets/brand/brandlogo.jpeg`,
   description:
     "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
   sameAs: [

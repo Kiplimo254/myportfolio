@@ -1,4 +1,4 @@
-import { NOTES } from "@/lib/content";
+import { NOTES, SITE_URL } from "@/lib/content";
 
 function escapeXml(value: string): string {
   return value
@@ -10,7 +10,7 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const baseUrl = "https://kiplimolabs.com";
+  const baseUrl = SITE_URL;
   const sortedNotes = [...NOTES].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
