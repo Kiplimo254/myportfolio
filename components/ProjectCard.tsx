@@ -7,30 +7,30 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="project-card border-hairline-b">
-      <Link href={`/work/${project.slug}`} className="project-card-link">
-        <div className="project-card-header">
-          <span className="project-eyebrow font-mono">{project.tag}</span>
-          <span className="project-year font-mono">{project.year}</span>
+    <article className="project-row">
+      <div className="project-row-meta">
+        <span className="project-row-kicker">
+          {project.tag} · {project.status}
+        </span>
+        <h2 className="project-row-title">{project.title}</h2>
+        <p className="project-row-summary">{project.summary}</p>
+      </div>
+
+      <div className="project-row-details">
+        <p className="project-detail-line">
+          <span className="project-detail-label">Role</span>
+          {project.role}
+        </p>
+        <p className="project-detail-line">
+          <span className="project-detail-label">Stack</span>
+          {project.stack.join(", ")}
+        </p>
+        <div className="project-links">
+          <Link href={`/work/${project.slug}`} className="section-link">
+            Case study
+          </Link>
         </div>
-        
-        <h3 className="project-title font-display">{project.title}</h3>
-        <p className="project-summary font-body">{project.summary}</p>
-        
-        <div className="project-meta">
-          <div className="project-stack">
-            {project.stack.slice(0, 4).map((tech) => (
-              <span key={tech} className="project-tag font-mono">
-                {tech}
-              </span>
-            ))}
-            {project.stack.length > 4 && (
-              <span className="project-tag font-mono">+{project.stack.length - 4}</span>
-            )}
-          </div>
-          <span className="project-status font-mono">{project.status}</span>
-        </div>
-      </Link>
+      </div>
     </article>
   );
 }

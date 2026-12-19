@@ -1,20 +1,38 @@
 export interface Project {
   slug: string;
   title: string;
-  category: "Software" | "Technical Work" | "Client Work" | "Experiment";
-  tag: string; // domain eyebrow, e.g. "Healthcare"
-  summary: string; // one-liner for listings
+  category: "Health-tech" | "E-commerce & POS" | "Fintech";
+  tag: string;
+  role: string;
+  summary: string;
+  details: string;
   problem: string;
   approach: string;
   outcome: string;
   stack: string[];
   year: number;
-  status: "Live" | "In development" | "Archived";
-  screenshots?: string[];
-  githubUrl?: string;
-  demoUrl?: string;
-  links?: { label: string; href: string }[];
+  status: string;
+  liveUrl?: string;
+  repoUrl?: string;
   featured?: boolean;
+}
+
+export interface PublicRepo {
+  name: string;
+  description: string;
+  language: string;
+  url: string;
+}
+
+export interface ServiceItem {
+  title: string;
+  description: string;
+}
+
+export interface DocExample {
+  title: string;
+  description: string;
+  url?: string;
 }
 
 export interface Note {
@@ -26,77 +44,150 @@ export interface Note {
   body: string;
 }
 
-// Single source of truth for availability
-export const AVAILABLE = true;
-
 export const PROJECTS: Project[] = [
   {
     slug: "clinix",
     title: "Clinix",
-    category: "Software",
-    tag: "Healthcare",
-    summary: "A modern clinic management system that automates patient queueing and record systems.",
-    problem: "Small to medium clinics struggled with patient throughput due to manual paper records and disjointed queue management, leading to average waiting room times exceeding 45 minutes and frequent file retrieval errors.",
-    approach: "Designed a lightweight, offline-first client application using React and Tailwind (adapted to custom styling) backed by a robust Django REST API. We implemented a custom real-time queue synchronization engine utilizing WebSockets and local storage failovers for resilient operation during internet outages.",
-    outcome: "Deployed in three regional clinics, successfully reducing patient wait times by 40% (down to under 18 minutes on average) and completely eliminating paper folder retrieval delays. Staff reported high satisfaction with the simplified, responsive UI.",
-    stack: ["React", "Django", "PostgreSQL", "WebSockets", "Docker"],
+    category: "Health-tech",
+    tag: "Health-tech",
+    role: "Architecture & full-stack development",
+    summary:
+      "Multi-tenant clinic management system built for Kenyan clinics covering appointments, patient records, staff and inventory.",
+    details:
+      "Role-based access (Admin, Doctor, Nurse, Receptionist), shared-schema multi-tenancy, supervisor-approval flow for access to diagnoses, and a JWT-secured API built with the Kenya Data Protection Act in mind. Deployment planned on Render, Neon and Vercel, with M-Pesa payments planned.",
+    problem:
+      "Clinics need structured digital records, appointment scheduling, staff coordination and inventory tracking without exposing sensitive patient diagnoses across roles.",
+    approach:
+      "Built a shared-schema multi-tenant backend in Django with a React frontend and PostgreSQL database. Implemented role-based access control for Admin, Doctor, Nurse and Receptionist roles, a supervisor-approval workflow for diagnosis access, and JWT authentication.",
+    outcome:
+      "In progress. Core multi-tenancy, role permissions and records workflows are under active development, with M-Pesa payment integration planned.",
+    stack: ["Django", "React", "PostgreSQL"],
+    year: 2026,
+    status: "In progress",
+    featured: true,
+  },
+  {
+    slug: "pandastyles-kenya",
+    title: "Pandastyles Kenya",
+    category: "E-commerce & POS",
+    tag: "Retail & POS",
+    role: "Full-stack & POS development",
+    summary:
+      "Modernization of an online store for premium mitumba (secondhand) clothing in Kenya, paired with a point-of-sale system so the website and physical shop share one inventory and one admin.",
+    details:
+      "Django and Tailwind CSS storefront, React POS interface, and M-Pesa (Daraja) payment integration.",
+    problem:
+      "Running a physical shop alongside an online store often splits inventory across separate tools, causing stock mismatches and manual reconciliation.",
+    approach:
+      "Built a Django and Tailwind CSS storefront connected to a React point-of-sale system, backed by a single inventory and admin layer with M-Pesa (Daraja) checkout.",
+    outcome:
+      "Unified online storefront and in-store POS operations under one inventory and admin workflow. TODO: confirm current live URL and status.",
+    stack: ["Django", "Tailwind CSS", "React", "M-Pesa (Daraja)"],
     year: 2025,
-    status: "Live",
-    screenshots: [
-      "/work/clinix/dashboard.png",
-      "/work/clinix/queue.png"
-    ],
-    githubUrl: "https://github.com/victor-codes/clinix-core",
-    demoUrl: "https://clinix-demo.victor.ke",
-    links: [
-      { label: "Case Study Writeup", href: "https://notes.victor.ke/clinix-architecture" }
-    ],
-    featured: true
+    status: "TODO: confirm status",
+    featured: true,
   },
   {
-    slug: "autodeploy",
-    title: "AutoDeploy",
-    category: "Technical Work",
-    tag: "DevOps",
-    summary: "Automated multi-region container deployment orchestrator with minimal configuration.",
-    problem: "Deploying microservices across multiple AWS regions required complex, hard-to-maintain CloudFormation scripts and lacked simple, unified logging or immediate rollback capabilities.",
-    approach: "Developed a focused CLI tool in Go that communicates directly with regional ECS clusters. Utilized concurrent execution pipelines to trigger rolling updates, and built a custom health check monitor that triggers atomic rollbacks if target instances fail to respond within a specified window.",
-    outcome: "Reduced deploy cycle time from 15 minutes to under 2 minutes. Configured staging environments to deploy automatically on Git push, resulting in zero downtime deployments and a 90% drop in manual operational intervention.",
-    stack: ["Go", "AWS ECS", "Docker", "GitHub Actions"],
+    slug: "payments-and-trading-systems",
+    title: "Payments and trading systems",
+    category: "Fintech",
+    tag: "Fintech",
+    role: "Backend & integration engineering",
+    summary:
+      "Forex platform work, M-Pesa integrations and point-of-sale systems for financial and retail businesses.",
+    details:
+      "Grouped fintech engagements across Django, React and Laravel, covering payment flows, checkout integrations and trading platform tooling.",
+    problem:
+      "Businesses operating in Kenya require reliable local payment rails, clear transaction state handling and dependable POS tooling.",
+    approach:
+      "Engineered payment integrations, M-Pesa (Daraja) workflows, POS interfaces and trading platform components across Django, React and Laravel.",
+    outcome:
+      "Delivered production payment and POS integrations. Specific client names and metrics are omitted. TODO: add public case studies or demos where permitted.",
+    stack: ["Django", "React", "Laravel", "M-Pesa"],
     year: 2025,
-    status: "Live",
-    githubUrl: "https://github.com/victor-codes/autodeploy",
-    featured: true
+    status: "Private / Client work",
+    featured: true,
+  },
+];
+
+export const PUBLIC_REPOS: PublicRepo[] = [
+  {
+    name: "SaaS-POS-System",
+    description:
+      "Point of Sale system for managing shop inventory, tracking sales and handling checkouts.",
+    language: "TypeScript",
+    url: "https://github.com/Kiplimo254/SaaS-POS-System",
   },
   {
-    slug: "openhealth-api",
-    title: "OpenHealth API",
-    category: "Client Work",
-    tag: "Healthcare",
-    summary: "HIPAA-compliant RESTful API gateway wrapping legacy EHR database systems.",
-    problem: "A major regional healthcare provider needed to expose electronic health records (EHR) to partner mobile applications, but their internal database ran on a legacy proprietary system with no native JSON/REST interface.",
-    approach: "Designed and built a TypeScript API gateway that translates REST requests into optimized database queries. Integrated strict OAuth2 authorization, built-in rate limiting, and structured audit logs written to a write-once database for full HIPAA compliance.",
-    outcome: "Successfully launched and audited. The gateway handles over 50,000 daily API queries with an average response time of 95ms. Powered five third-party client integrations without exposing the internal network.",
-    stack: ["Node.js", "TypeScript", "Redis", "MSSQL", "OAuth2"],
-    year: 2024,
-    status: "Live",
-    featured: false
+    name: "Tailwindcss-solution",
+    description: "Utility-focused frontend project built with JavaScript and Tailwind CSS.",
+    language: "JavaScript",
+    url: "https://github.com/Kiplimo254/Tailwindcss-solution",
   },
   {
-    slug: "subsecond-search",
-    title: "Subsecond Search",
-    category: "Experiment",
-    tag: "Search Systems",
-    summary: "A Rust-compiled WebAssembly search engine for static documentation sites.",
-    problem: "Client-side search libraries for large static sites either rely on bulky JSON indexes that slow down initial page loads, or are too slow when querying tens of thousands of documents.",
-    approach: "Created a binary-packed index generator in Rust. The index is structured as a compact trie with compressed offset tables. Compiled the search routine to WebAssembly to perform index traversal directly on raw binary memory buffers in the browser.",
-    outcome: "Achieved sub-10ms search query times across 50,000 documents with an index file payload size of just 320KB (compared to 2.4MB for equivalent JSON structures).",
-    stack: ["Rust", "WebAssembly", "TypeScript", "Vite"],
-    year: 2024,
-    status: "Archived",
-    githubUrl: "https://github.com/victor-codes/subsecond-search",
-    featured: true
-  }
+    name: "Kiplimo254",
+    description: "Profile README and studio overview.",
+    language: "Markdown",
+    url: "https://github.com/Kiplimo254/Kiplimo254",
+  },
+];
+
+export const SERVICES: ServiceItem[] = [
+  {
+    title: "Web applications",
+    description:
+      "Full-stack products from prototype to production, built with Django, React and Laravel.",
+  },
+  {
+    title: "Payments and fintech",
+    description:
+      "M-Pesa (Daraja) integrations, point-of-sale systems, and trading and forex platforms.",
+  },
+  {
+    title: "Health-tech",
+    description:
+      "Clinic and patient records systems designed with role-based access and data-protection requirements in mind.",
+  },
+  {
+    title: "Websites and online stores",
+    description:
+      "Fast, mobile-first websites and storefronts that owners can manage themselves.",
+  },
+  {
+    title: "Research and academic writing",
+    description:
+      "Source gathering, literature review, proofreading and structuring of academic drafts.",
+  },
+  {
+    title: "Technical documentation",
+    description:
+      "System documentation, architecture notes, user guides and project write-ups.",
+  },
+  {
+    title: "IT support",
+    description:
+      "Systems and operational IT support. TODO: confirm whether to advertise this publicly.",
+  },
+];
+
+export const DOCUMENTATION_EXAMPLES: DocExample[] = [
+  {
+    title: "SaaS-POS-System README",
+    description:
+      "Setup instructions, project structure and feature documentation for the TypeScript POS system.",
+    url: "https://github.com/Kiplimo254/SaaS-POS-System",
+  },
+  {
+    title: "Clinix architecture & requirements",
+    description:
+      "Multi-tenant clinic system specification, role permissions and data-protection notes. TODO: add public repo link.",
+  },
+  {
+    title: "Technical field notes",
+    description:
+      "Diagnostics, database connection handling, caching boundaries and binary index notes in our journal.",
+    url: "/notes",
+  },
 ];
 
 export const NOTES: Note[] = [

@@ -1,38 +1,68 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import StatusBar from "@/components/StatusBar";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-ibm-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-mono",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
-  title: "Victor — Systems Architect & Backend Engineer",
-  description: "Portfolio of Victor, a systems architect and backend engineer based in Nairobi, KE. Focused on high-performance backends, offline-first systems, and durable software architecture.",
+  metadataBase: new URL("https://kiplimolabs.com"),
+  title: {
+    default: "Kiplimo Labs — Software Studio in Kenya",
+    template: "%s — Kiplimo Labs",
+  },
+  description:
+    "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
+  alternates: {
+    canonical: "https://kiplimolabs.com",
+    types: {
+      "application/rss+xml": "https://kiplimolabs.com/rss.xml",
+    },
+  },
+  openGraph: {
+    title: "Kiplimo Labs — Software Studio in Kenya",
+    description:
+      "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
+    url: "https://kiplimolabs.com",
+    siteName: "Kiplimo Labs",
+    locale: "en_KE",
+    type: "website",
+    images: [
+      {
+        url: "/assets/brand/brandlogo.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Kiplimo Labs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kiplimo Labs — Software Studio in Kenya",
+    description:
+      "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
+    creator: "@kiplimolabs",
+    images: ["/assets/brand/brandlogo.jpeg"],
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Kiplimo Labs",
+  url: "https://kiplimolabs.com",
+  logo: "https://kiplimolabs.com/assets/brand/brandlogo.jpeg",
+  description:
+    "Software studio in Kenya building web apps, payment integrations and health-tech systems.",
+  sameAs: [
+    "https://github.com/kiplimolabs",
+    "https://github.com/Kiplimo254",
+    "https://x.com/kiplimolabs",
+  ],
 };
 
 export default function RootLayout({
@@ -41,15 +71,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
-    >
+    <html lang="en">
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <Header />
-        <main className="container-custom">{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
-        <StatusBar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
       </body>
     </html>
   );

@@ -6,11 +6,9 @@ interface NoteCardProps {
 }
 
 export default function NoteCard({ note }: NoteCardProps) {
-  // Format date to be e.g. "Mar 12, 2026"
   const formatDate = (dateStr: string) => {
     try {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString("en-US", {
+      return new Date(dateStr).toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
         year: "numeric",
@@ -21,16 +19,15 @@ export default function NoteCard({ note }: NoteCardProps) {
   };
 
   return (
-    <article className="note-card border-hairline-b">
-      <Link href={`/notes/${note.slug}`} className="note-card-link">
-        <div className="note-card-header font-mono">
-          <span className="note-tag">{note.tag}</span>
-          <time dateTime={note.date} className="note-date">
-            {formatDate(note.date)}
-          </time>
+    <article className="note-row">
+      <Link href={`/notes/${note.slug}`} className="note-row-link">
+        <div className="note-row-meta">
+          <span>{note.tag}</span>
+          <span>·</span>
+          <time dateTime={note.date}>{formatDate(note.date)}</time>
         </div>
-        <h3 className="note-title font-display">{note.title}</h3>
-        <p className="note-excerpt font-body">{note.excerpt}</p>
+        <h2 className="note-row-title">{note.title}</h2>
+        <p className="note-row-excerpt">{note.excerpt}</p>
       </Link>
     </article>
   );

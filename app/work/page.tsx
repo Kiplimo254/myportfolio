@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { PROJECTS } from "@/lib/content";
+import { PROJECTS, PUBLIC_REPOS } from "@/lib/content";
 import ProjectCard from "@/components/ProjectCard";
 
-const CATEGORIES = ["All", "Software", "Technical Work", "Client Work", "Experiment"] as const;
-type CategoryFilter = typeof CATEGORIES[number];
+const CATEGORIES = ["All", "Health-tech", "E-commerce & POS", "Fintech"] as const;
+type CategoryFilter = (typeof CATEGORIES)[number];
 
 export default function WorkIndex() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
@@ -16,21 +16,21 @@ export default function WorkIndex() {
   });
 
   return (
-    <div>
-      <header className="page-intro">
-        <h1 className="page-title font-display">Work</h1>
-        <p className="page-subtitle font-body">
-          A log of core systems projects, applications, and client engagements. Use the filter below to browse by division.
+    <div className="container">
+      <header className="page-header">
+        <h1 className="page-title">Selected work</h1>
+        <p className="page-subtitle">
+          Web applications, payment integrations and health-tech systems built by Kiplimo Labs.
         </p>
       </header>
 
-      {/* Categories filter */}
-      <nav className="filter-container" aria-label="Filter projects by category">
+      <nav className="filter-row" aria-label="Filter projects by category">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
+            type="button"
             onClick={() => setActiveCategory(cat)}
-            className={`filter-btn font-mono ${activeCategory === cat ? "active" : ""}`}
+            className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
             aria-current={activeCategory === cat ? "page" : undefined}
           >
             {cat}
@@ -38,17 +38,30 @@ export default function WorkIndex() {
         ))}
       </nav>
 
-      {/* Projects List */}
-      <section className="projects-grid" aria-label="Projects list">
-        {filteredProjects.length > 0 ? (
-          filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))
-        ) : (
-          <div className="empty-state font-mono border-hairline p-4">
-            No projects found under category: {activeCategory}
-          </div>
-        )}
+      <section className="projects-stack" aria-label="Projects list">
+        {filteredProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </section>
+
+      <section className="repo-block" style={{ paddingBottom: "var(--section-pad)" }}>
+        <h2 className="repo-heading">Public repositories</h2>
+        <div className="repo-list">
+          {PUBLIC_REPOS.map((repo) => (
+            <div key={repo.name} className="repo-item">
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="repo-name"
+              >
+                {repo.name}
+              </a>
+              <p className="repo-desc">{repo.description}</p>
+              <span className="repo-lang">{repo.language}</span>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

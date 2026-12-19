@@ -1,70 +1,68 @@
 import { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "About — Victor",
-  description: "Background, credentials, and software engineering philosophy of Victor.",
+  title: "About",
+  description:
+    "Kiplimo Labs is a software studio in Kenya building web apps, payment integrations and health-tech systems.",
 };
 
 export default function About() {
-  const academicFacts = [
-    { label: "Degree", value: "B.S. in Computer Science" },
-    { label: "Institution", value: "Karatina University, Kenya" },
-    { label: "Focus", value: "Artificial Intelligence & Machine Learning" },
-    { label: "Graduated", value: "2024" }
-  ];
-
-  const currentInterests = [
-    "High-throughput event streaming architectures",
-    "Rust compilation paths for browser environments (Wasm)",
-    "Distributed consensus protocols (Raft, Paxos)",
-    "Offline-first client storage synchronization patterns"
-  ];
-
   return (
-    <div>
-      <header className="page-intro">
-        <h1 className="page-title font-display">About</h1>
+    <div className="container" style={{ paddingBottom: "var(--section-pad)" }}>
+      <header className="page-header">
+        <h1 className="page-title">About</h1>
+        <p className="page-subtitle">
+          Software studio in Kenya building web apps, payment integrations and health-tech systems.
+        </p>
       </header>
 
-      <section className="about-bio prose-custom font-body">
-        <p style={{ fontSize: '1.15rem', color: 'var(--color-ink)', marginBottom: '1.5rem' }}>
-          I am a software engineer specializing in backend systems architecture, data reliability, and web performance. I spend most of my time designing software that works reliably even under operational constraints.
-        </p>
-        <p style={{ marginBottom: '1.5rem' }}>
-          My approach is rooted in structural simplicity: I favor clear code paths, minimal external dependencies, and thorough telemetry over complex framework configurations. When building client-facing software, I believe offline capability should be treated as a core architecture concern, not an after-thought badge.
-        </p>
-        <p>
-          Currently, I work on systems support engineering and contract full-stack products, focusing on robust data-layer configurations, API safety protocols, and resilient networking scripts.
-        </p>
-      </section>
+      <section className="section" style={{ paddingTop: "3rem" }}>
+        <div className="split-grid">
+          <div>
+            <div className="about-profile">
+              <Image
+                src="/assets/brand/brandlogo.jpeg"
+                alt="Kiplimo Labs logo"
+                width={64}
+                height={64}
+                className="about-avatar"
+              />
+              <div>
+                <strong style={{ color: "var(--text)", display: "block" }}>
+                  Kiplimo Labs
+                </strong>
+                <span style={{ fontSize: "0.9375rem", color: "var(--text-muted)" }}>
+                  @kiplimolabs · Kenya
+                </span>
+              </div>
+            </div>
 
-      {/* Structured facts section */}
-      <section className="about-facts-section border-hairline-t pt-8">
-        <div className="fact-grid">
-          {/* Academics & Background */}
-          <div className="fact-card">
-            <h3 className="about-section-title font-mono">{"// BACKGROUND"}</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              {academicFacts.map((fact) => (
-                <div key={fact.label} style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span className="fact-label font-mono">{fact.label}</span>
-                  <span className="fact-value font-body">{fact.value}</span>
-                </div>
-              ))}
+            <div className="about-gif-wrap">
+              <Image
+                src="/assets/brand/brandgif.gif"
+                alt="Kiplimo Labs monochrome mark"
+                width={360}
+                height={360}
+                unoptimized
+                className="about-gif"
+              />
             </div>
           </div>
 
-          {/* Currently Exploring */}
-          <div className="fact-card">
-            <h3 className="about-section-title font-mono">{"// CURRENTLY EXPLORING"}</h3>
-            <ul className="exploring-list">
-              {currentInterests.map((interest, i) => (
-                <li key={i} className="exploring-item font-body">
-                  <span className="exploring-bullet">●</span>
-                  <span>{interest}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="prose">
+            <p style={{ color: "var(--text)", marginBottom: "1.25rem" }}>
+              We build web applications, payment integrations and health-tech systems tailored to local operating conditions.
+            </p>
+            <p style={{ marginBottom: "1.25rem" }}>
+              Our background covers a BSc in Computer Science, fintech systems (forex platforms, M-Pesa integrations and POS systems), health-tech software and an earlier ICT attachment at Eldoret International Airport.
+            </p>
+            <p style={{ marginBottom: "1.25rem" }}>
+              Our core stack is Django, React and Laravel.
+            </p>
+            <p>
+              Every product is built for mobile-first users and M-Pesa as the default way to pay.
+            </p>
           </div>
         </div>
       </section>
